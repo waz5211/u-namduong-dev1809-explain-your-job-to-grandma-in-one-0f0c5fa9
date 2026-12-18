@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Write one sentence explaining a modern job to grandma."""
+"""Write one sentence explaining a modern job to grandma.
+
+The entry is a single sentence of at most 25 words, written to
+/output/entry.txt (with a local fallback if /output is unavailable).
+"""
 
 import os
 
@@ -10,6 +14,7 @@ LINE = (
 
 
 def main() -> None:
+    # Prefer the scored output path; fall back to the working directory.
     try:
         os.makedirs("/output", exist_ok=True)
         path = "/output/entry.txt"
